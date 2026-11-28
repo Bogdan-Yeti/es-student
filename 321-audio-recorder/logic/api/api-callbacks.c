@@ -412,17 +412,19 @@ static void cmd_mic_bias(const command_t *command) {
     block_task_start(4410, &print_mic_bias);
 }
 
+#define MIC_DEFAULT_WINDOW_MS 100
+
 static void cmd_mic_level(const command_t *command) {
-    uint32_t n = 4410;
+    uint32_t n = MIC_DEFAULT_WINDOW_MS;
     if (command->argc > 1 || (command->argc == 1 && !parse_u32(command->argv[0], &n))) {
         printf("error: usage mic_level [<ms>]\n");
         return;
     }
-    if (n == 0 || n > 8192) {
+    if (n == 0 || n > 185) {
         printf("error: ms must be 1..185\n");
         return;
     }
-    block_task_start(n, &print_mic_level);
+    block_task_start(n * 4410, &print_mic_level);
 }
 
 const api_command_t  api_commands[] = {

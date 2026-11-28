@@ -3,7 +3,7 @@
 устройство: 2e8a:000a
 серийный номер: E6635898637C812F
 порт: /dev/cu.usbmodem1201
-начало: 2026-11-28T20:46:08
+начало: 2026-11-28T21:10:47
    0.000 --> 
    0.538 --> help
    0.539 <-- help
@@ -19,7 +19,7 @@
    0.540 <-- button the state of the button and the number of presses.
    0.540 <-- profiling the results of the stopwatches
    0.540 <-- profiling_reset reset the stopwatch results.
-   0.541 <-- get_voltage voltage on GP26, ADC input 0
+   0.540 <-- get_voltage voltage on GP26, ADC input 0
    0.541 <-- get_temp chip temperature, degrees Celsius
    0.541 <-- tm_start start telemetry
    0.541 <-- tm_stop stop telemetry
@@ -37,33 +37,30 @@
    0.542 <-- wdt_enable enable watchdog timer
    0.542 <-- reset_reason print last reset reason
    0.542 <-- mic_bias start cap a block with 4410 meas and print its mean
-   0.597 <-- mic_level start cap a block with <N> meas and print its rms and peak
-   1.565 --> info
-   1.620 <-- info
-   1.620 <-- name: es-recorder
-   1.621 <-- version: 1.0.0
-   1.621 <-- project: 321-audio-recorder
-   1.621 <-- repo: https://github.com/Bogdan-Yeti/es-student
-   1.621 <-- board: unknown
-   1.621 <-- serial: E6635898637C812F
-   1.621 <-- chip: manufacturer 0x927, part 0x0002, revision 2
-   1.621 <-- pico-sdk: 2.3.0
-   2.619 --> mic_bias
-   2.670 <-- mic_bias
-   2.721 <-- mic: bias 0.951 V
-   3.153 --> mic_level
-   3.208 <-- mic_level
-   3.259 <-- mic: level 18.5 mV rms, peak 372 mV, 100004 ms
-   3.686 --> mic_level 50
-   3.741 <-- mic_level 50
-   3.741 <-- mic: level 22.7 mV rms, peak 64 mV, 1137 ms
-   4.227 --> mic_level 185
-   4.283 <-- mic_level 185
-   4.283 <-- mic: level 30.6 mV rms, peak 166 mV, 4200 ms
-   4.771 --> mic_level 0
-   4.825 <-- mic_level 0
-   4.825 <-- error: ms must be 1..185
-   5.305 --> mic_level 200
-   5.360 <-- mic_level 200
-   5.360 <-- mic: level 7.4 mV rms, peak 33 mV, 4539 ms
-итог: отправлено кадров 9, принято строк 53
+   0.596 <-- mic_level start cap a block with <N> meas and print its rms and peak
+   1.563 --> info
+   1.618 <-- info
+   1.618 <-- name: es-recorder
+   1.618 <-- version: 1.0.0
+   1.618 <-- project: 321-audio-recorder
+   1.618 <-- repo: https://github.com/Bogdan-Yeti/es-student
+   1.618 <-- board: unknown
+   1.618 <-- serial: E6635898637C812F
+   1.618 <-- chip: manufacturer 0x927, part 0x0002, revision 2
+   1.618 <-- pico-sdk: 2.3.0
+   2.591 --> mic_bias
+   2.646 <-- mic_bias
+   2.697 <-- mic: bias 0.951 V
+   3.125 --> mic_level
+   3.180 <-- mic_level
+   3.658 --> mic_level 50
+   3.714 <-- mic_level 50
+   4.190 --> mic_level 185
+   4.245 <-- mic_level 185
+   4.732 --> mic_level 0
+   4.787 <-- mic_level 0
+   4.787 <-- error: ms must be 1..185
+   5.272 --> mic_level 200
+   5.322 <-- mic_level 200
+   5.322 <-- error: ms must be 1..185
+итог: отправлено кадров 9, принято строк 50
