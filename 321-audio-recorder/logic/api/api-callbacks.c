@@ -2,6 +2,7 @@
 
 #include <stdint.h>
 #include <stdbool.h>
+#include <math.h>
 #include "profiling/profiling.h"
 #include "device/device.h"
 #include <stdio.h>
@@ -366,6 +367,64 @@ static void cmd_reset_reason(const command_t *command) {
     }
 }
 
+// среднее и отклонение от среднего в кодах АЦП: среднеквадратичное и наибольшее
+static void block_stats(const uint16_t *samples, uint32_t count, float *mean, float *rms, float *peak)
+{
+    uint32_t sum = 0;
+    for (uint32_t i = 0; i < count; i++)
+    {
+        sum += samples[i];
+    }
+    int32_t center = (int32_t)(sum / count);
+
+    // в целых числах: в float на 8192 отсчётах ядро считало бы в 24 раза дольше
+    uint64_t squares = 0;
+    uint32_t largest = 0;
+    for (uint32_t i = 0; i < count; i++)
+    {
+        int32_t deviation = (int32_t)samples[i] - center;
+        uint32_t size = deviation < 0 ? -deviation : deviation;
+        squares += (uint64_t)(deviation * deviation);
+        if (size > largest)
+        {
+            largest = size;
+        }
+    }
+
+    *mean = (float)sum / count;
+    *rms = sqrtf((float)squares / count);
+    *peak = (float)largest;
+}
+
+void print_mic_bias(const uint16_t *samples, uint32_t count, uint32_t time_us) {
+    float mean, rms, peak;
+    block_stats(samples, count, &mean, &rms, &peak);
+    printf("mic: bias %.3f V\n", mean / 1000);
+}
+
+void print_mic_level(const uint16_t *samples, uint32_t count, uint32_t time_us) {
+    float mean, rms, peak;
+    block_stats(samples, count, &mean, &rms, &peak);
+    printf("mic: level %.1f mV rms, peak %1.f mV, %lu ms\n", rms, peak, time_us);
+}
+
+static void cmd_mic_bias(const command_t *command) {
+    block_task_start(4410, &print_mic_bias);
+}
+
+static void cmd_mic_level(const command_t *command) {
+    uint32_t n = 4410;
+    if (command->argc > 1 || (command->argc == 1 && !parse_u32(command->argv[0], &n))) {
+        printf("error: usage mic_level [<ms>]\n");
+        return;
+    }
+    if (n == 0 || n > 8192) {
+        printf("error: ms must be 1..185\n");
+        return;
+    }
+    block_task_start(n, &print_mic_level);
+}
+
 const api_command_t  api_commands[] = {
     { "info", "device passport", cmd_info },
     { "uptime", "time since reset", cmd_uptime_info },
@@ -394,7 +453,9 @@ const api_command_t  api_commands[] = {
     { "generate_tone", "generate tone with PWM in hz", cmd_generate_tone },
     { "hang", "stop superloop", cmd_hang },
     { "wdt_enable", "enable watchdog timer", cmd_wdt_enable },
-    { "reset_reason", "print last reset reason", cmd_reset_reason }
+    { "reset_reason", "print last reset reason", cmd_reset_reason },
+    { "mic_bias", "start cap a block with 4410 meas and print its mean", cmd_mic_bias },
+    { "mic_level", "start cap a block with <N> meas and print its rms and peak", cmd_mic_level },
 };
 
 const uint32_t api_command_count = sizeof(api_commands) / sizeof(api_commands[0]);

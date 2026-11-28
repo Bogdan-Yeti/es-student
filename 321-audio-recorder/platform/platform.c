@@ -478,3 +478,25 @@ bool platform_watchdog_caused_reset(uint32_t *restarts)
     *restarts = watchdog_restarts;
     return watchdog_reset;
 }
+
+// окно mic_level по умолчанию и окно mic_bias
+#define MIC_DEFAULT_WINDOW_MS 100
+
+// platform_adc_volts(): код × опорное напряжение / число уровней
+// код АЦП в вольты; код может быть дробным, например средним
+float platform_adc_volts(float code) {
+    return code * ADC_VREF_V / ADC_LEVELS;
+}
+
+// print_mic_bias(): среднее блока в вольтах, строка mic: bias <В, 3 знака> V
+// print_mic_level(): отклонения в милливольтах, окно — count * 1000 / 44100,
+//     строка mic: level <мВ, 1 знак> mV rms, peak <мВ, 1 знак> mV, <окно> ms
+
+// cmd_mic_bias(): захват 4410 отсчётов с функцией print_mic_bias
+// cmd_mic_level(): больше одного аргумента или не число — error: usage mic_level [<ms>]
+//     отсчётов окна 0 или больше 8192 — error: ms must be 1..185,
+//     число отсчётов считать в uint64_t, аргумент может быть любым
+//     захват с функцией print_mic_level
+
+// start_block(): запуск захвата теперь нужен трём командам, вынести его из cmd_dma_cap();
+// идёт телеметрия или задача не приняла захват — error: adc busy

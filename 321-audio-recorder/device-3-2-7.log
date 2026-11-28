@@ -1,0 +1,69 @@
+задание: 3.2.7
+проект: 321-audio-recorder
+устройство: 2e8a:000a
+серийный номер: E6635898637C812F
+порт: /dev/cu.usbmodem1201
+начало: 2026-11-28T20:46:08
+   0.000 --> 
+   0.538 --> help
+   0.539 <-- help
+   0.539 <-- help list of commands
+   0.539 <-- info device passport
+   0.539 <-- uptime time since reset
+   0.539 <-- pi_start calculate pi: pi_start [terms]
+   0.539 <-- pi result of calculate pi
+   0.539 <-- led_period set the blinking period
+   0.539 <-- led_enable switch the LED to the 'on' state.
+   0.540 <-- led_disable switch the LED to the 'off' state.
+   0.540 <-- led_blink switch the LED to the 'blinking' state.
+   0.540 <-- button the state of the button and the number of presses.
+   0.540 <-- profiling the results of the stopwatches
+   0.540 <-- profiling_reset reset the stopwatch results.
+   0.541 <-- get_voltage voltage on GP26, ADC input 0
+   0.541 <-- get_temp chip temperature, degrees Celsius
+   0.541 <-- tm_start start telemetry
+   0.541 <-- tm_stop stop telemetry
+   0.541 <-- charge_on enable capacitor charging
+   0.541 <-- charge_off disable capacitor charging
+   0.541 <-- timer_blink_start blink led by timer: timer_blink_start <period_ms>
+   0.541 <-- timer_blink_stop stop timer blink, number of toggles
+   0.541 <-- cap_start starts the capture
+   0.541 <-- cap_dump prints the summary
+   0.541 <-- dma_cap starts measure adc with dma
+   0.541 <-- stream_start starts measure adc with dma and double buffer
+   0.541 <-- stream_stop stop measure adc with dma and double buffer
+   0.542 <-- generate_tone generate tone with PWM in hz
+   0.542 <-- hang stop superloop
+   0.542 <-- wdt_enable enable watchdog timer
+   0.542 <-- reset_reason print last reset reason
+   0.542 <-- mic_bias start cap a block with 4410 meas and print its mean
+   0.597 <-- mic_level start cap a block with <N> meas and print its rms and peak
+   1.565 --> info
+   1.620 <-- info
+   1.620 <-- name: es-recorder
+   1.621 <-- version: 1.0.0
+   1.621 <-- project: 321-audio-recorder
+   1.621 <-- repo: https://github.com/Bogdan-Yeti/es-student
+   1.621 <-- board: unknown
+   1.621 <-- serial: E6635898637C812F
+   1.621 <-- chip: manufacturer 0x927, part 0x0002, revision 2
+   1.621 <-- pico-sdk: 2.3.0
+   2.619 --> mic_bias
+   2.670 <-- mic_bias
+   2.721 <-- mic: bias 0.951 V
+   3.153 --> mic_level
+   3.208 <-- mic_level
+   3.259 <-- mic: level 18.5 mV rms, peak 372 mV, 100004 ms
+   3.686 --> mic_level 50
+   3.741 <-- mic_level 50
+   3.741 <-- mic: level 22.7 mV rms, peak 64 mV, 1137 ms
+   4.227 --> mic_level 185
+   4.283 <-- mic_level 185
+   4.283 <-- mic: level 30.6 mV rms, peak 166 mV, 4200 ms
+   4.771 --> mic_level 0
+   4.825 <-- mic_level 0
+   4.825 <-- error: ms must be 1..185
+   5.305 --> mic_level 200
+   5.360 <-- mic_level 200
+   5.360 <-- mic: level 7.4 mV rms, peak 33 mV, 4539 ms
+итог: отправлено кадров 9, принято строк 53
