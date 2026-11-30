@@ -23,7 +23,6 @@ TAU_HIGH = 1.2 * 1.05
 
 VENDOR_ID = 0x2E8A
 PRODUCT_ID = 0x000A
-POLL_PERIOD_MS = 5
 
 
 def find_board():
@@ -59,11 +58,10 @@ def collect(device, seconds, period_ms, actions=()):
                 # команды опыта — в свои моменты от начала приёма
                 while pending and time.monotonic() - started >= pending[0][0]:
                     port.write((pending.pop(0)[1] + "\r").encode("ascii"))
-                received += port.read(512).decode("ascii", "replace")
+                received += port.read(256).decode("ascii", "replace")
                 while "\n" in received:
                     line, received = received.split("\n", 1)
                     record = parse_record(line.strip())
-                    print("RAW:", repr(line))
                     if record is not None:
                         records.append(record)
                         print("%.3f с  %.3f В  %.1f °C" % (record[0] / 1e6, record[1], record[2]))
@@ -97,7 +95,8 @@ def load_csv(name):
 
 def rc_plan(tau):
     """Период телеметрии, команды опыта и его длительность по ожидаемой τ."""
-    period_ms = POLL_PERIOD_MS
+    # около ста отсчётов на τ, но не чаще, чем умеет прибор
+    period_ms = max(10, round(tau * 10))
     # полсекунды покоя, 5τ заряда, 5τ разряда и полсекунды в запас
     actions = [(0.5, "charge_on"), (0.5 + 5 * tau, "charge_off")]
     return period_ms, actions, 1 + 10 * tau
