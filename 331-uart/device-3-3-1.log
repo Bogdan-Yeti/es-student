@@ -4,49 +4,49 @@
 устройство: 2e8a:000a
 серийный номер: E6635898637C812F
 порт: /dev/cu.usbmodem11201
-начало: 2026-12-03T18:25:43
+начало: 2026-12-03T18:28:28
    0.000 --> 
-   0.529 --> help
-   0.531 <-- help
-   0.531 <-- help list of commands
-   0.531 <-- info device passport
-   0.531 <-- uptime time since reset
-   0.531 <-- pi_start calculate pi: pi_start [terms]
-   0.531 <-- pi result of calculate pi
-   0.531 <-- led_period set the blinking period
-   0.531 <-- led_enable switch the LED to the 'on' state.
-   0.531 <-- led_disable switch the LED to the 'off' state.
-   0.531 <-- led_blink switch the LED to the 'blinking' state.
-   0.531 <-- button the state of the button and the number of presses.
-   0.531 <-- profiling the results of the stopwatches
-   0.531 <-- profiling_reset reset the stopwatch results.
-   0.586 <-- edge rise and fall of the RC line: edge pp|od
-   1.550 --> info
-   1.606 <-- info
-   1.606 <-- name: SWAG
-   1.606 <-- version: 1.0.0
-   1.606 <-- project: 311-uart
-   1.606 <-- repo: https://github.com/Bogdan-Yeti/es-student
-   1.606 <-- board: unknown
-   1.606 <-- serial: E6635898637C812F
-   1.606 <-- chip: manufacturer 0x927, part 0x0002, revision 2
-   1.606 <-- pico-sdk: 2.3.0
-   2.558 --> edge pp
-   2.613 <-- edge pp
-   2.613 <-- edge pp: rise 4.6 ms, fall 4.4 ms
-   5.591 --> edge od
-   5.646 <-- edge od
-   6.125 <-- edge od: rise 180.7 ms, fall 4.4 ms
-  10.605 --> edge pp
-  10.660 <-- edge pp
-  10.660 <-- edge pp: rise 4.5 ms, fall 4.4 ms
-  13.655 --> edge od
-  13.710 <-- edge od
-  14.196 <-- edge od: rise 180.4 ms, fall 4.4 ms
-  18.689 --> edge xx
-  18.744 <-- edge xx
-  18.744 <-- error: usage edge pp|od
-  19.230 --> edge
-  19.286 <-- edge
-  19.286 <-- error: usage edge pp|od
+   0.526 --> help
+   0.527 <-- help
+   0.527 <-- help list of commands
+   0.527 <-- info device passport
+   0.527 <-- uptime time since reset
+   0.527 <-- pi_start calculate pi: pi_start [terms]
+   0.527 <-- pi result of calculate pi
+   0.527 <-- led_period set the blinking period
+   0.527 <-- led_enable switch the LED to the 'on' state.
+   0.528 <-- led_disable switch the LED to the 'off' state.
+   0.528 <-- led_blink switch the LED to the 'blinking' state.
+   0.528 <-- button the state of the button and the number of presses.
+   0.528 <-- profiling the results of the stopwatches
+   0.528 <-- profiling_reset reset the stopwatch results.
+   0.579 <-- edge rise and fall of the RC line: edge pp|od
+   1.564 --> info
+   1.617 <-- info
+   1.617 <-- name: SWAG
+   1.617 <-- version: 1.0.0
+   1.617 <-- project: 331-uart
+   1.617 <-- repo: https://github.com/Bogdan-Yeti/es-student
+   1.617 <-- board: unknown
+   1.617 <-- serial: E6635898637C812F
+   1.617 <-- chip: manufacturer 0x927, part 0x0002, revision 2
+   1.617 <-- pico-sdk: 2.3.0
+   2.583 --> edge pp
+   2.633 <-- edge pp
+   2.633 <-- edge pp: rise 4.6 ms, fall 4.4 ms
+   5.603 --> edge od
+   5.653 <-- edge od
+   6.143 <-- edge od: rise 180.6 ms, fall 4.4 ms
+  10.617 --> edge pp
+  10.672 <-- edge pp
+  10.672 <-- edge pp: rise 4.6 ms, fall 4.4 ms
+  13.638 --> edge od
+  13.690 <-- edge od
+  14.173 <-- edge od: rise 180.5 ms, fall 4.4 ms
+  18.648 --> edge xx
+  18.703 <-- edge xx
+  18.703 <-- error: usage edge pp|od
+  19.193 --> edge
+  19.248 <-- edge
+  19.248 <-- error: usage edge pp|od
 итог: отправлено кадров 9, принято строк 35
