@@ -10,6 +10,7 @@
 #include "firmware.h"
 #include "platform.h"
 #include "edge-task/edge-task.h"
+#include "uart-task/uart-task.h"
 
 #include "api/api.h"
 
@@ -19,7 +20,8 @@ enum {
     STOPWATCH_LED,
     STOPWATCH_BUTTON,
     STOPWATCH_PI,
-    STOPWATCH_EDGE
+    STOPWATCH_EDGE,
+    STOPWATCH_UART
 };
 
 int main() {
@@ -65,6 +67,10 @@ int main() {
         profiling_start(STOPWATCH_EDGE);
         edge_task_handle();
         profiling_stop(STOPWATCH_EDGE);
+
+        profiling_start(STOPWATCH_UART);
+        uart_task_handle();
+        profiling_stop(STOPWATCH_UART);
 
         profiling_stop(STOPWATCH_LOOP);
     }

@@ -15,6 +15,7 @@
 #include "firmware.h"
 #include "systime/systime.h"
 #include "edge-task/edge-task.h"
+#include "uart-task/uart-task.h"
 
 static bool parse_u32(const char *text, uint32_t *value)
 {
@@ -197,7 +198,64 @@ static void cmd_edge(const command_t *command) {
         printf("error: edge is busy\n");
         return;
     }
+}
 
+void print_bytes(const uint8_t *rx_data, size_t size) {
+    for (size_t n = 0; n < size; n++) {
+        if (isprint(rx_data[n]) == 0) {
+            putchar('.');
+        } else {
+            putchar(rx_data[n]);
+        }
+    }
+}
+
+void print_errors(uint32_t errors) {
+    if (!errors) {
+        printf("err: none\n");
+    } else {
+        uint8_t fe = (errors >> 0) & 1;
+        uint8_t pe = (errors >> 1) & 1;
+        uint8_t be = (errors >> 2) & 1;
+        uint8_t oe = (errors >> 3) & 1;
+        printf("err: %u %u %u %u\n", fe, pe, be, oe);
+    }
+}
+
+static void cmd_loop(const command_t *command) {
+    if (command->argc != 1 || (strcmp(command->argv[0], "internal") && strcmp(command->argv[0], "pins")))
+    {
+        printf("error: usage loop internal|pins\n");
+        return;
+    }
+    platform_uart_loop_set(strcmp(command->argv[0], "internal") ? false : true);
+    printf("loop: %s\n", command->argv[0]);
+}
+
+void print_echo(const uint8_t *data, size_t size, uint32_t errors) {
+
+    printf("rx: ");
+    print_bytes(data, size);
+    putchar(' ');
+    print_errors(errors);
+}
+
+const uint8_t MAX_LEN = 32;
+
+static void cmd_echo(const command_t *command) {
+    if (command->argc != 1)
+    {
+        printf("error: usage echo <text>\n");
+        return;
+    }
+    if (strlen(command->argv[0]) > MAX_LEN) {
+        printf("error: text longer than 32\n");
+        return;
+    }
+    if (!uart_task_start(PLATFORM_UART0, PLATFORM_UART0, (const uint8_t *)command->argv[0], strlen(command->argv[0]), print_echo)) {
+        printf("error: uart is busy\n");
+        return;
+    }
 }
 
 const api_command_t  api_commands[] = {
@@ -212,7 +270,9 @@ const api_command_t  api_commands[] = {
     { "button", "the state of the button and the number of presses.", cmd_button_enable},
     { "profiling", "the results of the stopwatches", cmd_profiling },
     { "profiling_reset", "reset the stopwatch results.", cmd_profiling_reset },
-    { "edge", "rise and fall of the RC line: edge pp|od", cmd_edge }
+    { "edge", "rise and fall of the RC line: edge pp|od", cmd_edge },
+    { "loop", "UART0 loopback: loop internal|pins", cmd_loop },
+    { "echo", "text through UART0 and back: echo <text>", cmd_echo }
 };
 
 const uint32_t api_command_count = sizeof(api_commands) / sizeof(api_commands[0]);
